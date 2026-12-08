@@ -1,0 +1,36 @@
+module t_dram_8x16;
+reg rst,clk,en,write,read;
+reg [15:0]din;
+reg [2:0]row_addr;
+reg [3:0]colum_addr;
+wire [15:0]dout;
+always #5clk=~clk;
+dram_8x16 dr(dout,rst,clk,en,write,read,din,row_addr,colum_addr);
+initial begin
+clk=0;rst=1;en=0;write=0;read=0;row_addr=0;colum_addr=0;din=0;#10;
+rst=0;en=1;write=1;read=0;
+row_addr=0;colum_addr=0;din=16'haaaa;#10;
+row_addr=1;colum_addr=1;din=16'haaaa;#10;
+row_addr=2;colum_addr=2;din=16'haabb;#10;
+row_addr=3;colum_addr=3;din=16'hccaa;#10;
+row_addr=4;colum_addr=4;din=16'habaf;#10;
+row_addr=5;colum_addr=5;din=16'habcd;#10;
+row_addr=7;colum_addr=7;din=16'h11aa;#10;
+row_addr=6;colum_addr=6;din=16'hafef;#10;
+row_addr=0;colum_addr=14;din=16'hffff;#10;
+write=0;read=1;
+row_addr=0;colum_addr=0;#10;
+row_addr=1;colum_addr=1;#10;
+row_addr=2;colum_addr=2;#10;
+row_addr=3;colum_addr=3;#10;
+row_addr=4;colum_addr=4;#10;
+row_addr=5;colum_addr=5;#10;
+row_addr=7;colum_addr=7;#10;
+row_addr=6;colum_addr=6;#10;
+row_addr=0;colum_addr=14;#10;
+write=1;read=1;
+/*row_addr=7;colum_addr=14;din=16'haaaa;
+row_addr=7;colum_addr=14;#10;*/
+$stop;
+end
+endmodule
